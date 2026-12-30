@@ -1,0 +1,793 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>현대사회의 특징과 스포츠</title>
+<style>
+  :root{
+    --cream:#f2f0eb; --ceramic:#edebe9; --white:#ffffff;
+    --green:#006241; --accent:#00754A; --house:#1E3932; --uplift:#2b5148;
+    --mint:#d4e9e2; --gold:#cba258; --gold-light:#faf6ee;
+    --ink:rgba(0,0,0,0.87); --ink-soft:rgba(0,0,0,0.58);
+    --red:#c82014;
+    --shadow:0 0 0.5px rgba(0,0,0,0.14),0 1px 1px rgba(0,0,0,0.24);
+    --shadow-lg:0 0 6px rgba(0,0,0,0.14),0 8px 12px rgba(0,0,0,0.10);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--cream); color:var(--ink);
+    font-family:Inter,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Helvetica Neue",Arial,sans-serif;
+    font-size:20px; line-height:1.6; letter-spacing:-0.01em;
+    padding-bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  }
+  button{font-family:inherit;letter-spacing:-0.01em;cursor:pointer}
+  button:active{transform:scale(0.95)}
+  button{transition:transform .2s ease,background .2s ease,color .2s ease,border-color .2s ease}
+  button:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+  h1[tabindex="-1"]:focus,h2[tabindex="-1"]:focus{outline:none}
+
+  /* progress */
+  .progress-wrap{position:sticky;top:0;z-index:20;background:var(--cream);padding:14px 20px 10px}
+  .progress-meta{display:flex;justify-content:space-between;align-items:baseline;max-width:720px;margin:0 auto 8px}
+  .progress-meta .deck{font-size:15px;font-weight:600;color:var(--green)}
+  .progress-meta .count{font-size:15px;font-weight:600;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+  .progress{max-width:720px;margin:0 auto;height:6px;border-radius:50px;background:var(--ceramic);overflow:hidden}
+  .progress>i{display:block;height:100%;width:0;background:var(--accent);border-radius:50px;transition:width .35s ease}
+
+  main{max-width:720px;margin:0 auto;padding:10px 20px 24px}
+  .slide{display:none}
+  .slide.on{display:block;animation:in .3s ease}
+  @keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){.slide.on{animation:none}*{transition:none!important}}
+
+  .kicker{font-size:15px;font-weight:700;color:var(--accent);margin:14px 0 6px}
+  h1{font-size:34px;line-height:1.25;color:var(--green);margin:0 0 14px;font-weight:700;word-break:keep-all}
+  h2{font-size:28px;line-height:1.3;color:var(--green);margin:0 0 14px;font-weight:700;word-break:keep-all}
+  p{margin:0 0 14px;word-break:keep-all}
+  .lead{font-size:21px}
+  .soft{color:var(--ink-soft)}
+  strong{color:var(--house)}
+  .num{font-variant-numeric:tabular-nums}
+
+  .card{background:var(--white);border-radius:12px;box-shadow:var(--shadow);padding:20px;margin:0 0 14px}
+  .card h3{margin:0 0 8px;font-size:22px;color:var(--green);word-break:keep-all}
+  .card p:last-child{margin-bottom:0}
+  .band{background:var(--house);color:#fff;border-radius:12px;padding:26px 22px;margin:0 0 14px;box-shadow:var(--shadow-lg)}
+  .band h2,.band h3{color:#fff}
+  .band p{color:rgba(255,255,255,0.85)}
+  .band .soft{color:rgba(255,255,255,0.70)}
+  .ceramic{background:var(--ceramic);border-radius:12px;padding:20px;margin:0 0 14px}
+  .mint{background:var(--mint);border-radius:12px;padding:20px;margin:0 0 14px}
+
+  ul.plain{margin:0;padding:0;list-style:none}
+  ul.plain li{padding:10px 0 10px 26px;position:relative;word-break:keep-all}
+  ul.plain li+li{border-top:1px solid var(--ceramic)}
+  ul.plain li::before{content:"";position:absolute;left:4px;top:22px;width:8px;height:8px;border-radius:50%;background:var(--accent)}
+  .band ul.plain li+li{border-top-color:rgba(255,255,255,0.18)}
+  .band ul.plain li::before{background:var(--mint)}
+
+  /* reveal */
+  .reveal-btn{
+    display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;text-align:left;
+    background:var(--white);border:1px solid var(--accent);color:var(--house);
+    border-radius:50px;padding:14px 22px;font-size:19px;font-weight:600;min-height:56px;margin:0 0 10px;
+    box-shadow:var(--shadow);
+  }
+  .reveal-btn .hint{flex:none;font-size:14px;font-weight:600;color:var(--accent);border:1px solid var(--accent);border-radius:50px;padding:3px 12px}
+  .reveal-btn[aria-expanded="true"]{background:var(--accent);color:#fff}
+  .reveal-btn[aria-expanded="true"] .hint{color:#fff;border-color:#fff}
+  .reveal-panel{display:none;background:var(--white);border-radius:12px;box-shadow:var(--shadow);padding:20px;margin:-2px 0 14px}
+  .reveal-panel.open{display:block;animation:in .25s ease}
+  .reveal-panel p:last-child{margin-bottom:0}
+
+  /* choice */
+  .choice{background:var(--ceramic);border-radius:12px;padding:20px;margin:18px 0 14px}
+  .choice .q{font-weight:700;color:var(--house);margin:0 0 14px;word-break:keep-all}
+  .choice .q .tag{display:inline-block;font-size:13px;font-weight:700;color:#fff;background:var(--uplift);border-radius:50px;padding:2px 12px;margin-right:8px;vertical-align:2px}
+  .opt{
+    display:block;width:100%;text-align:left;background:var(--white);border:1px solid rgba(0,0,0,0.2);
+    border-radius:50px;padding:13px 22px;font-size:19px;color:var(--ink);min-height:54px;margin:0 0 10px;
+  }
+  .opt:last-of-type{margin-bottom:0}
+  .opt.correct{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+  .opt.wrong{background:#fff;border-color:var(--red);color:var(--red)}
+  .explain{display:none;margin-top:14px;background:var(--white);border-radius:12px;padding:16px 18px;box-shadow:var(--shadow)}
+  .explain.open{display:block;animation:in .25s ease}
+  .explain .verdict{font-weight:700;color:var(--green);margin:0 0 6px}
+  .explain .verdict.no{color:var(--red)}
+  .explain p:last-child{margin-bottom:0}
+
+  /* charts */
+  .chart{background:var(--white);border-radius:12px;box-shadow:var(--shadow);padding:20px;margin:0 0 14px}
+  .chart h3{margin:0 0 16px;font-size:20px;color:var(--house);word-break:keep-all}
+  .bar-row{display:grid;grid-template-columns:74px 1fr 68px;align-items:center;gap:10px;margin:0 0 10px;font-size:17px}
+  .bar-row .lab{font-weight:600;color:var(--ink-soft);white-space:nowrap}
+  .bar-track{background:var(--ceramic);border-radius:50px;height:22px;overflow:hidden}
+  .bar-fill{height:100%;background:var(--accent);border-radius:50px;min-width:8px}
+  .bar-fill.deep{background:var(--house)}
+  .bar-row .val{font-weight:700;color:var(--green);text-align:right;font-variant-numeric:tabular-nums}
+
+  .big-nums{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 14px}
+  .big-num{background:var(--white);border-radius:12px;box-shadow:var(--shadow);padding:18px;text-align:center}
+  .big-num .v{font-size:32px;font-weight:700;color:var(--green);line-height:1.2;font-variant-numeric:tabular-nums}
+  .big-num .l{font-size:16px;color:var(--ink-soft);margin-top:4px;word-break:keep-all}
+  .big-num.dark{background:var(--house)} .big-num.dark .v{color:#fff} .big-num.dark .l{color:rgba(255,255,255,0.70)}
+
+  .stat-rows{margin:0;padding:0;list-style:none}
+  .stat-rows li{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:10px 2px;word-break:keep-all}
+  .stat-rows li+li{border-top:1px solid var(--ceramic)}
+  .stat-rows .yr{font-weight:600;color:var(--ink-soft);white-space:nowrap}
+  .stat-rows strong{text-align:right;font-variant-numeric:tabular-nums}
+  .stat-rows li.index{background:var(--mint);border-top:none;border-radius:12px;padding:12px 14px;margin-top:8px}
+  .stat-rows li.index .yr{color:var(--house);white-space:normal}
+  .stat-rows li.index strong{font-size:26px;color:var(--green)}
+
+  .flow-chain{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:6px 0 14px}
+  .flow-chain .node{background:var(--house);color:#fff;font-weight:700;border-radius:50px;padding:10px 20px;font-size:20px}
+  .flow-chain .arr{color:var(--accent);font-weight:700;font-size:20px}
+  .vs{display:grid;grid-template-columns:1fr;gap:12px;margin:0 0 14px}
+  @media(min-width:640px){.vs{grid-template-columns:1fr 1fr}.big-nums{grid-template-columns:repeat(4,1fr)}}
+  .quote{font-size:23px;line-height:1.55;font-weight:600;color:var(--house);word-break:keep-all}
+  .band .quote{color:#fff}
+  figure{margin:0 0 14px;background:var(--white);border-radius:12px;box-shadow:var(--shadow);padding:18px}
+  figure svg{display:block;width:100%;height:auto}
+  figcaption{font-size:16px;color:var(--ink-soft);margin-top:10px;word-break:keep-all}
+  .steps{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+  .steps span{background:var(--white);border:1px solid var(--accent);color:var(--house);border-radius:50px;padding:8px 16px;font-size:17px;font-weight:600}
+  .steps span.end{background:var(--accent);color:#fff}
+
+  /* title slide */
+  .title-band{background:var(--house);border-radius:12px;padding:44px 26px 38px;margin:18px 0 16px;box-shadow:var(--shadow-lg)}
+  .title-band .course{color:var(--mint);font-size:18px;font-weight:700;margin:0 0 12px}
+  .title-band h1{color:#fff;font-size:40px;margin:0 0 16px}
+  .title-band p{color:rgba(255,255,255,0.75);margin:0;font-size:18px}
+  .deco{display:flex;gap:8px;margin-top:28px}
+  .deco i{display:block;height:8px;border-radius:50px;background:var(--uplift)}
+  .deco i:nth-child(1){width:64px;background:var(--accent)}
+  .deco i:nth-child(2){width:36px}.deco i:nth-child(3){width:18px}
+
+  /* quiz */
+  .quiz-head{background:var(--house);border-radius:12px;padding:28px 24px;margin:14px 0 16px;box-shadow:var(--shadow-lg)}
+  .quiz-head .gold-pill{display:inline-block;border:1px solid var(--gold);color:var(--gold);border-radius:50px;padding:4px 16px;font-size:15px;font-weight:700;margin-bottom:14px}
+  .quiz-head h2{color:#fff;margin:0 0 8px}
+  .quiz-head p{color:rgba(255,255,255,0.75);margin:0;font-size:18px}
+  .quiz .choice{background:var(--gold-light)}
+  .quiz .choice .q .tag{background:var(--gold);color:var(--house)}
+  .score{display:none;background:var(--house);color:#fff;border-radius:12px;padding:24px;text-align:center;margin:0 0 14px}
+  .score.open{display:block;animation:in .3s ease}
+  .score .v{font-size:36px;font-weight:700;color:var(--gold)}
+  .score p{color:rgba(255,255,255,0.8);margin:4px 0 0}
+
+  /* bottom nav */
+  .nav{
+    position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--cream);
+    border-top:1px solid var(--ceramic);
+    padding:12px 20px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  }
+  .nav-inner{max-width:720px;margin:0 auto;display:flex;gap:12px;align-items:center}
+  .nav button{border-radius:50px;font-size:19px;font-weight:600;min-height:56px;padding:14px 28px}
+  #prevBtn{flex:0 0 auto;background:transparent;border:1px solid var(--accent);color:var(--accent)}
+  #nextBtn{flex:1;background:var(--accent);border:1px solid var(--accent);color:#fff}
+  .nav button:disabled{opacity:0.35;cursor:default}
+  .nav button:disabled:active{transform:none}
+</style>
+<noscript><style>.slide{display:block}.reveal-panel,.explain,.score{display:block}.nav{display:none}body{padding-bottom:24px}</style></noscript>
+</head>
+<body>
+
+<div class="progress-wrap">
+  <div class="progress-meta">
+    <span class="deck">현대사회와 스포츠</span>
+    <span class="count"><span id="curNum">1</span> / 21</span>
+  </div>
+  <div class="progress" role="progressbar" aria-label="학습 진행률" aria-valuemin="1" aria-valuemax="21" aria-valuenow="1" id="progressTrack"><i id="progressBar" style="width:4.8%"></i></div>
+</div>
+
+<main id="deck">
+
+<!-- 1 -->
+<section class="slide on">
+  <div class="title-band">
+    <p class="course">생활스포츠 지도</p>
+    <h1>현대사회와<br>스포츠</h1>
+    <p>항공보안경호학부 1학년 전원</p>
+    <div class="deco"><i></i><i></i><i></i></div>
+  </div>
+  <p class="lead">화면을 한 장씩 넘기며, 눌러서 답을 펼치고 보기를 골라 보세요.</p>
+  <p class="soft">아래의 ‘다음’ 버튼을 눌러 시작합니다.</p>
+</section>
+
+<!-- 2 -->
+<section class="slide">
+  <p class="kicker">현대사회와 스포츠</p>
+  <h2>스포츠관심향상</h2>
+  <p class="lead">현대사회는</p>
+  <button type="button" class="reveal-btn" aria-expanded="false">고도정보화<span class="hint">눌러서 펼치기</span></button>
+  <div class="reveal-panel"><p>고도정보화라는 시대적 변화를 맞이하며 동시에 스포츠 참여에 관한 요구도 높아짐</p></div>
+  <button type="button" class="reveal-btn" aria-expanded="false">평균수명 증대<span class="hint">눌러서 펼치기</span></button>
+  <div class="reveal-panel"><p>실버인구 증가로 고령화사회 돌입, 여러가지 문제해결위해 스포츠 참여는 바람직한 해법으로 기대 (의료비 부담, 고령자 부양할 젊은 사람들 부담)</p></div>
+  <button type="button" class="reveal-btn" aria-expanded="false">Quality of Life<span class="hint">눌러서 펼치기</span></button>
+  <div class="reveal-panel"><p>삶의질 높이기 위해 유아기부터 고령기 까지 연령, 체력, 생활습관에 맞는 운동과 스포츠 참가 중요</p></div>
+</section>
+
+<!-- 3 -->
+<section class="slide">
+  <p class="kicker">현대사회와 스포츠</p>
+  <h2>고도정보화와 스포츠</h2>
+  <div class="chart">
+    <h3>학년별 근막동통증후군 유병률</h3>
+    <div class="bar-row"><span class="lab">중1</span><div class="bar-track"><div class="bar-fill" style="width:22%"></div></div><span class="val">3.10%</span></div>
+    <div class="bar-row"><span class="lab">중2</span><div class="bar-track"><div class="bar-fill" style="width:27%"></div></div><span class="val">3.90%</span></div>
+    <div class="bar-row"><span class="lab">중3</span><div class="bar-track"><div class="bar-fill" style="width:30%"></div></div><span class="val">4.30%</span></div>
+    <div class="bar-row"><span class="lab">고1</span><div class="bar-track"><div class="bar-fill" style="width:36%"></div></div><span class="val">5.20%</span></div>
+    <div class="bar-row"><span class="lab">고2</span><div class="bar-track"><div class="bar-fill" style="width:50%"></div></div><span class="val">7.20%</span></div>
+    <div class="bar-row"><span class="lab">고3</span><div class="bar-track"><div class="bar-fill deep" style="width:100%"></div></div><span class="val">14.40%</span></div>
+  </div>
+  <div class="choice" data-answer="0">
+    <p class="q"><span class="tag">생각해보기</span>학년이 올라갈수록 근막동통증후군 유병률은 어떻게 되나요?</p>
+    <button type="button" class="opt">높아진다</button>
+    <button type="button" class="opt">낮아진다</button>
+    <button type="button" class="opt">그대로이다</button>
+    <div class="explain"><p class="verdict"></p><p>중1 3.10%에서 고3 14.40%로, 학년이 올라갈수록 유병률이 높아집니다.</p></div>
+  </div>
+  <button type="button" class="reveal-btn" aria-expanded="false">정보화에 따른 스포츠 레크리에이션의 필요<span class="hint">눌러서 펼치기</span></button>
+  <div class="reveal-panel">
+    <p>정보화, 커뮤니케이션 <strong>강 → 약</strong></p>
+    <p>스포츠레크리에이션 필요성 <strong>약 → 강</strong></p>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="slide">
+  <p class="kicker">현대사회와 스포츠</p>
+  <h2>고령사회와 스포츠</h2>
+  <p class="lead">65세 이상의 고령자가 점하는 비율을 <strong>고령화율</strong>이라고 함</p>
+  <button type="button" class="reveal-btn" aria-expanded="false">고령화율이 7%이상<span class="hint">눌러서 펼치기</span></button>
+  <div class="reveal-panel"><p class="quote">고령화사회 (aging society)</p></div>
+  <button type="button" class="reveal-btn" aria-expanded="false">고령화율이 14%이상<span class="hint">눌러서 펼치기</span></button>
+  <div class="reveal-panel"><p class="quote">고령사회 (aged society)</p></div>
+  <div class="chart">
+    <h3>65세 이상 고령인구 추이</h3>
+    <div class="bar-row"><span class="lab">1970</span><div class="bar-track"><div class="bar-fill" style="width:22%"></div></div><span class="val">3.10%</span></div>
+    <div class="bar-row"><span class="lab">1980</span><div class="bar-track"><div class="bar-fill" style="width:27%"></div></div><span class="val">3.90%</span></div>
+    <div class="bar-row"><span class="lab">1985</span><div class="bar-track"><div class="bar-fill" style="width:30%"></div></div><span class="val">4.30%</span></div>
+    <div class="bar-row"><span class="lab">1990</span><div class="bar-track"><div class="bar-fill" style="width:36%"></div></div><span class="val">5.20%</span></div>
+    <div class="bar-row"><span class="lab">2000</span><div class="bar-track"><div class="bar-fill" style="width:50%"></div></div><span class="val">7.20%</span></div>
+    <div class="bar-row"><span class="lab">2019</span><div class="bar-track"><div class="bar-fill deep" style="width:100%"></div></div><span class="val">14.40%</span></div>
+  </div>
+  <div class="choice" data-answer="1">
+    <p class="q"><span class="tag">생각해보기</span>2019년 고령인구 비율 14.40%는 어디에 해당하나요?</p>
+    <button type="button" class="opt">고령화사회 (aging society)</button>
+    <button type="button" class="opt">고령사회 (aged society)</button>
+    <div class="explain"><p class="verdict"></p><p>고령화율이 14%이상이면 고령사회(aged society)입니다. 2019년은 14.40%입니다.</p></div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="slide">
+  <p class="kicker">현대사회와 스포츠</p>
+  <h2>고령화와 스포츠</h2>
+  <p>사망률 감소에 뒤이은 출산율 감소가 인구고령화를 초래하는 결정적 동인이 됨</p>
+  <p>발생되는 문제는 심각한 의료비 부담으로 이어짐</p>
+  <div class="card">
+    <h3>노인급여비</h3>
+    <ul class="stat-rows">
+      <li><span class="yr">1990년</span><strong>1,621억원 (8.6%)</strong></li>
+      <li><span class="yr">1995년</span><strong>4,892억원 (12.8%)</strong></li>
+      <li><span class="yr">2000년</span><strong>1조 5,821억원 (18.0%)</strong></li>
+      <li class="index"><span class="yr">증가지수 (1990=100)</span><strong>976</strong></li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>노인대상자</h3>
+    <ul class="stat-rows">
+      <li><span class="yr">1990년</span><strong>196만 명 (4.9%)</strong></li>
+      <li><span class="yr">1995년</span><strong>248만 명 (5.6%)</strong></li>
+      <li><span class="yr">2000년</span><strong>302만 명 (6.6%)</strong></li>
+      <li class="index"><span class="yr">증가지수 (1990=100)</span><strong>154</strong></li>
+    </ul>
+  </div>
+  <button type="button" class="reveal-btn" aria-expanded="false">표가 말해 주는 것<span class="hint">눌러서 펼치기</span></button>
+  <div class="reveal-panel">
+    <p>10년간 노인의료비 지출 <strong>10배 증가</strong>, 고령자 1명당 젊은 층의 <strong>4-5배</strong></p>
+    <p>고령자의 여가 및 스포츠의 역할은 점점 높아질 것이다</p>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="slide">
+  <p class="kicker">현대사회와 스포츠</p>
+  <h2>자유시간사회와 스포츠</h2>
+  <p class="lead">인생 80세를 생활시간으로 환산 <strong class="num">70만 시간</strong></p>
+  <div class="big-nums">
+    <div class="big-num"><div class="v">7만2천<br>시간</div><div class="l">생애의 총 근로시간</div></div>
+    <div class="big-num"><div class="v">10%</div><div class="l">총 생활시간에서 차지하는 근로시간</div></div>
+    <div class="big-num dark"><div class="v">20만<br>시간</div><div class="l">여가시간</div></div>
+    <div class="big-num dark"><div class="v">30%</div><div class="l">총 생활시간에서 차지하는 여가시간</div></div>
+  </div>
+  <p>노동시간 단축이 진행, 완전휴가 2일제 실시 40년간 근무했다고 하면 생애의 총 근로시간 7만2천시간으로, 총 생활시간의 10%에 지나지 않는다. 그것에 비해 여가시간은 20만 시간으로 30%나 됨</p>
+  <button type="button" class="reveal-btn" aria-expanded="false">여가는 무엇이라고 불러야 할까?<span class="hint">눌러서 펼치기</span></button>
+  <div class="reveal-panel"><p>여가는 ‘일로부터 제외한 휴가’는 아니며, 오히려 <strong>‘자유시간’</strong>으로 불러야 할 것</p></div>
+  <div class="card">
+    <p>다가오는 자유시간사회에 있어 스포츠와 fitness 활동은 자기실현의 기회를 제공하고 생활의 질을 높이는 것이 가능, 의료비 절감이라고 하는 관제에도 부응하는 가능성을 가지고 있는 것으로 스포츠 및 fitness활동에 대한 관심은 점점 높아지고 있다</p>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="slide">
+  <p class="kicker">스포츠의 의미</p>
+  <h2>스포츠의 의미 (놀이)</h2>
+  <p class="lead">아리스토텔레스에 의하면 인간의 활동은 크게 <strong>행위</strong>와 <strong>노동</strong>으로 나눔</p>
+  <div class="vs">
+    <div class="card"><h3>행위</h3><p class="quote">“목적이 그 자체에 담겨있는 활동”</p></div>
+    <div class="card"><h3>노동</h3><p class="quote">“외부로부터 부과된 목적을 지향하는 활동”</p></div>
+  </div>
+  <button type="button" class="reveal-btn" aria-expanded="false">행위의 개념은 무엇의 의미와 부합할까?<span class="hint">눌러서 펼치기</span></button>
+  <div class="reveal-panel">
+    <p>여기서 행위의 개념은 <strong>놀이</strong>의 의미와 부합</p>
+    <p>놀이는 인간의 자유로운 활동으로 간주되어 왔다</p>
+    <p>놀이가 자유로운 활동일 수 있음은 어떠한 외적 목적에도 봉사하지 않으며, 활동 자체가 목적인 행위이기 때문</p>
+    <p><strong>그 자체가 목적적 활동</strong></p>
+  </div>
+  <div class="choice" data-answer="2">
+    <p class="q"><span class="tag">생각해보기</span>하나의 활동은 무엇에 따라 노동이 될 수도 있고 놀이가 될 수도 있나요?</p>
+    <button type="button" class="opt">활동의 종류</button>
+    <button type="button" class="opt">활동의 시간</button>
+    <button type="button" class="opt">활동참가자의 태도</button>
+    <div class="explain"><p class="verdict"></p><p>하나의 활동은 활동참가자의 태도 여하에 따라 노동이 될 수도 있고 놀이가 될수도 있다</p></div>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="slide">
+  <p class="kicker">스포츠의 의미</p>
+  <h2>스포츠의 의미 (게임)</h2>
+  <p class="lead">놀이에는 <strong>즉흥적 놀이</strong>와 <strong>규칙에 의해 통제되는 놀이</strong> 두 종류 존재</p>
+  <div class="band"><h3>게임</h3><p>게임은 경쟁성이 없는 것과 경쟁성이 있는 것 두가지 존재</p></div>
+  <button type="button" class="reveal-btn" aria-expanded="false">경쟁성이 없는 게임<span class="hint">눌러서 펼치기</span></button>
+  <div class="reveal-panel"><p>역할놀이인 소꿉장난, 강강술래는 승패를 가리는 게임이 아님</p></div>
+  <button type="button" class="reveal-btn" aria-expanded="false">경쟁성이 있는 게임<span class="hint">눌러서 펼치기</span></button>
+  <div class="reveal-panel">
+    <p>술래잡기, 자치기, 고무줄, 제기차기 등은 승패를 가리는 활동</p>
+    <p><strong>경쟁성이 있는 활동을 경기라고 한다</strong></p>
+  </div>
+  <div class="choice" data-answer="0">
+    <p class="q"><span class="tag">생각해보기</span>다음 중 승패를 가리는 활동은?</p>
+    <button type="button" class="opt">술래잡기</button>
+    <button type="button" class="opt">소꿉장난</button>
+    <button type="button" class="opt">강강술래</button>
+    <div class="explain"><p class="verdict"></p><p>술래잡기, 자치기, 고무줄, 제기차기 등은 승패를 가리는 활동입니다. 소꿉장난과 강강술래는 승패를 가리는 게임이 아닙니다.</p></div>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="slide">
+  <p class="kicker">스포츠의 의미</p>
+  <h2>스포츠의 의미 (스포츠)</h2>
+  <div class="card">
+    <p class="quote">경기(Athlet) = 경쟁(athlos) + 상(athlon) 에서 유래</p>
+  </div>
+  <button type="button" class="reveal-btn" aria-expanded="false">경기란?<span class="hint">눌러서 펼치기</span></button>
+  <div class="reveal-panel"><p>경기란 규칙에 의해 통제되는 놀이 활동 가운데 포상을 목적으로 하는 경쟁적인 활동</p></div>
+  <p>경기에서 승패를 가르는데 주요 역할을 하는 것은 지적활동이 될 수도, 신체활동이 될 수도 있다</p>
+  <button type="button" class="reveal-btn" aria-expanded="false">그렇다면 스포츠는?<span class="hint">눌러서 펼치기</span></button>
+  <div class="reveal-panel"><p>승패를 가르는데 있어서 <strong>신체</strong>가 중요한 역할을 담당하는 경기를 <strong>스포츠</strong>라고 부른다</p></div>
+</section>
+
+<!-- 10 -->
+<section class="slide">
+  <p class="kicker">스포츠의 의미</p>
+  <h2>스포츠의 의미 (스포츠)</h2>
+  <p class="lead">스포츠를 한 문장으로 정의하면?</p>
+  <button type="button" class="reveal-btn" aria-expanded="false">스포츠의 정의<span class="hint">눌러서 펼치기</span></button>
+  <div class="reveal-panel">
+    <p class="quote">스포츠는, 규칙에 의해 통제되며, 동시에 경쟁적인 활동으로서, 이 경쟁에서 승리하는 데 신체적 조건이 지적 능력보다 중요한 역할을 담당하는 놀이라 정의</p>
+  </div>
+  <div class="steps">
+    <span>규칙에 의해 통제</span><span>경쟁적인 활동</span><span>신체적 조건이 지적 능력보다 중요</span><span class="end">놀이</span>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="slide">
+  <p class="kicker">스포츠의 가치</p>
+  <h2>스포츠의 가치</h2>
+  <button type="button" class="reveal-btn" aria-expanded="false">생리적 가치<span class="hint">눌러서 펼치기</span></button>
+  <div class="reveal-panel"><p>스포츠는 현대사회에서 많은 사람들에게 운동부족으로 쇠약해진 신체의 생리적 기능을 회복시키는 치유제로 인식</p></div>
+  <button type="button" class="reveal-btn" aria-expanded="false">심리적 가치<span class="hint">눌러서 펼치기</span></button>
+  <div class="reveal-panel"><p>인간의 근원적 경향 즉 공격성을 합법적이고 합리적인 방식으로 발산시킬 수 있는 기회 제공으로 심리적 안정</p></div>
+  <button type="button" class="reveal-btn" aria-expanded="false">사회적 가치<span class="hint">눌러서 펼치기</span></button>
+  <div class="reveal-panel"><p>스포츠 참여는 질서의식, 규칙준수, 페어니스, 스포츠맨쉽 등을 의식적, 무의식적으로 체득할 수 있고, 그와 같은 기회를 통하여 사회인으로서 모범적인 생활태도를 갖는다</p></div>
+</section>
+
+<!-- 12 -->
+<section class="slide">
+  <p class="kicker">건강과 생활양식</p>
+  <h2>Lalonde 보고서(1976)</h2>
+  <div class="chart">
+    <h3>건강 질병 사망 결정 요인</h3>
+    <div class="bar-row"><span class="lab" style="grid-column:1/2">생활양식</span><div class="bar-track"><div class="bar-fill deep" style="width:60%"></div></div><span class="val">60%</span></div>
+    <div class="steps" style="margin-top:14px"><span>유전</span><span>물리적 환경</span><span>의료체계</span></div>
+  </div>
+  <button type="button" class="reveal-btn" aria-expanded="false">국민보건 문제 해결 방향<span class="hint">눌러서 펼치기</span></button>
+  <div class="reveal-panel">
+    <ul class="plain">
+      <li>의료서비스 강화</li>
+      <li>생활습관 개선</li>
+      <li>건강한 환경조성</li>
+    </ul>
+  </div>
+  <div class="choice" data-answer="0">
+    <p class="q"><span class="tag">생각해보기</span>건강 질병 사망 결정 요인 중 생활양식이 차지하는 비율은?</p>
+    <button type="button" class="opt">60%</button>
+    <button type="button" class="opt">30%</button>
+    <button type="button" class="opt">10%</button>
+    <div class="explain"><p class="verdict"></p><p>Lalonde 보고서(1976)에서 건강 질병 사망 결정 요인 중 생활양식은 60%입니다.</p></div>
+  </div>
+</section>
+
+<!-- 13 -->
+<section class="slide">
+  <p class="kicker">건강과 생활양식</p>
+  <h2>만성질환자의 증가 추이(1989~1998)</h2>
+  <div class="chart">
+    <h3>인구 100명 당</h3>
+    <div class="bar-row"><span class="lab">1989년</span><div class="bar-track"><div class="bar-fill" style="width:41%"></div></div><span class="val">16.8</span></div>
+    <div class="bar-row"><span class="lab">1992년</span><div class="bar-track"><div class="bar-fill" style="width:50%"></div></div><span class="val">20.5</span></div>
+    <div class="bar-row"><span class="lab">1995년</span><div class="bar-track"><div class="bar-fill" style="width:73%"></div></div><span class="val">29.9</span></div>
+    <div class="bar-row"><span class="lab">1998년</span><div class="bar-track"><div class="bar-fill deep" style="width:100%"></div></div><span class="val">41.0</span></div>
+  </div>
+  <div class="choice" data-answer="1">
+    <p class="q"><span class="tag">생각해보기</span>1989년 인구 100명 당 16.8이던 만성질환자는 1998년에 얼마가 되었나요?</p>
+    <button type="button" class="opt">20.5</button>
+    <button type="button" class="opt">41.0</button>
+    <button type="button" class="opt">29.9</button>
+    <div class="explain"><p class="verdict"></p><p>인구 100명 당 (1989년)16.8, (1992년)20.5, (1995년)29.9, (1998년)41.0으로 증가했습니다.</p></div>
+  </div>
+</section>
+
+<!-- 14 -->
+<section class="slide">
+  <p class="kicker">건강과 생활양식</p>
+  <h2>현대</h2>
+  <div class="band"><p class="quote">질병의 예방적 단계 → 건강증진의 단계</p></div>
+  <div class="steps">
+    <span>조기 사망</span><span>무력</span><span>질병신호</span><span>전통적 의료</span>
+    <span>행동의 변화 의식강화</span><span>바람직한 생활습관</span><span>최적의 건강</span><span class="end">삶의 질</span>
+  </div>
+  <div class="card">
+    <ul class="plain">
+      <li>No discernible illness</li>
+      <li>Neutral power</li>
+      <li>질병 하 · 중 · 상</li>
+      <li>Wellness</li>
+    </ul>
+  </div>
+  <button type="button" class="reveal-btn" aria-expanded="false">생활양식의 변화란?<span class="hint">눌러서 펼치기</span></button>
+  <div class="reveal-panel"><p>생활양식의 변화: 삶의 질 향상과 개인의 잠재능력을 극대화 시키기 위한 행동에 관여 하는 것</p></div>
+</section>
+
+<!-- 15 -->
+<section class="slide">
+  <p class="kicker">여가와 레크리에이션</p>
+  <h2>여가와 레크리에이션에 대한 해석</h2>
+  <div class="vs">
+    <div class="card"><h3>좋은 만남의 장</h3><p>시설 및 환경</p></div>
+    <div class="card"><h3>좋은 만남을 주선</h3><p>각종 프로그램</p></div>
+  </div>
+  <p class="lead">레크리에이션은</p>
+  <button type="button" class="reveal-btn" aria-expanded="false">레저에서 시작하면?<span class="hint">눌러서 펼치기</span></button>
+  <div class="reveal-panel">
+    <div class="flow-chain">
+      <span class="node">레저</span><span class="arr">→</span>
+      <span class="node">만남</span><span class="arr">→</span>
+      <span class="node">사랑</span><span class="arr">→</span>
+      <span class="node">행복</span>
+    </div>
+  </div>
+</section>
+
+<!-- 16 -->
+<section class="slide">
+  <p class="kicker">여가와 레크리에이션</p>
+  <h2>여가와 레크리에이션에 대한 해석</h2>
+  <button type="button" class="reveal-btn" aria-expanded="false">심리적 엔트로피(entropy)<span class="hint">눌러서 펼치기</span></button>
+  <div class="reveal-panel"><p>마음먹었던 의도나 이를 실행하는 것을 방해하는 정보</p></div>
+  <button type="button" class="reveal-btn" aria-expanded="false">Flow<span class="hint">눌러서 펼치기</span></button>
+  <div class="reveal-panel"><p>자신이 구름위에 붕떠 있는 듯한, 물결에 실려 가는 듯한 느낌</p></div>
+  <button type="button" class="reveal-btn" aria-expanded="false">심리적 네겐트로피(negentropy)<span class="hint">눌러서 펼치기</span></button>
+  <div class="reveal-panel">
+    <p>우리가 지각한 정보가 목표들과 일치하게 되면 심리적 에너지가 원활에게 작용, 자아를 강화시킴. 그 결과 더 많은 주의를 내면과 외면의 세계에 집중할 수 있다</p>
+    <p><strong>이러한 상태를 flow경험</strong></p>
+  </div>
+</section>
+
+<!-- 17 -->
+<section class="slide">
+  <p class="kicker">여가와 레크리에이션</p>
+  <h2>여가와 레크리에이션에 대한 해석</h2>
+  <p class="lead">심리적 엔트로피(entropy): 마음먹었던 의도나 이를 실행하는 것을 방해하는 정보</p>
+  <p>물리학에서 엔트로피는 무질서, 혼돈의 정도를 의미</p>
+  <div class="card">
+    <ul class="plain">
+      <li><strong>주의 집중 어려움:</strong> 여러생각이 뒤섞여 집중이 안되고, 마음이 산만해짐</li>
+      <li><strong>불안과 긴장:</strong> 걱정, 스트레서가 커질수록 엔트리피가 높아짐</li>
+      <li><strong>자기 효능감 저하:</strong> ＂나는 잘 못할 거야” 라는 자기 의심이 늘어남</li>
+      <li><strong>몰입과 반대</strong></li>
+    </ul>
+  </div>
+  <button type="button" class="reveal-btn" aria-expanded="false">엔트로피를 낮추려면?<span class="hint">눌러서 펼치기</span></button>
+  <div class="reveal-panel">
+    <ul class="plain">
+      <li><strong>명확한 목표 설정 :</strong> 해야 할 일에 집중할 수 있게 해줌</li>
+      <li><strong>즉각적 피드백 활용 :</strong> 성취감과 안정감 제공</li>
+      <li><strong>적정 수준의 도전 과제 선택 :</strong> 너무 어렵지도, 너무 쉽지도 않은 과제</li>
+      <li><strong>마음 챙김, 호흡, 명상 등 :</strong> 내적 질서를 회복</li>
+    </ul>
+  </div>
+  <div class="mint"><p style="margin:0">심리적 엔트로피는 불안과 혼란으로 정신 에너지가 분산된 상태이며, 몰입은 이를 극복해 질서를 회복한 상태</p></div>
+</section>
+
+<!-- 18 -->
+<section class="slide">
+  <p class="kicker">여가와 레크리에이션</p>
+  <h2>여가와 레크리에이션에 대한 해석</h2>
+  <figure>
+    <svg viewBox="0 0 340 326" role="img" aria-label="도전과 기술능력에 따른 Flow채널 도표">
+      <defs><clipPath id="flowPlot"><rect x="52" y="30" width="270" height="232"/></clipPath></defs>
+      <g clip-path="url(#flowPlot)"><line x1="68" y1="262" x2="262" y2="68" stroke="#d4e9e2" stroke-width="52"/></g>
+      <line x1="52" y1="262" x2="52" y2="30" stroke="#1E3932" stroke-width="2.5"/>
+      <line x1="52" y1="262" x2="322" y2="262" stroke="#1E3932" stroke-width="2.5"/>
+      <text x="30" y="42" font-size="16" font-weight="700" fill="#006241">고</text>
+      <text x="30" y="258" font-size="16" font-weight="700" fill="#006241">저</text>
+      <text x="52" y="288" font-size="16" font-weight="700" fill="#006241">저</text>
+      <text x="300" y="288" font-size="16" font-weight="700" fill="#006241">고</text>
+      <text x="60" y="24" font-size="16" font-weight="700" fill="#1E3932">도전(난이도)</text>
+      <text x="187" y="316" font-size="16" font-weight="700" fill="#1E3932" text-anchor="middle">기술능력</text>
+      <text x="96" y="84" font-size="20" font-weight="700" fill="#1E3932">불안</text>
+      <text x="252" y="238" font-size="20" font-weight="700" fill="#1E3932">권태</text>
+      <text x="150" y="150" font-size="17" font-weight="700" fill="#00754A" transform="rotate(-45 185 165)">Flow채널</text>
+      <circle cx="104" cy="226" r="7" fill="#00754A"/><text x="116" y="232" font-size="15" font-weight="700" fill="#1E3932">A1</text>
+      <circle cx="152" cy="178" r="7" fill="#00754A"/><text x="164" y="184" font-size="15" font-weight="700" fill="#1E3932">A2</text>
+      <circle cx="200" cy="130" r="7" fill="#00754A"/><text x="212" y="136" font-size="15" font-weight="700" fill="#1E3932">A3</text>
+      <circle cx="248" cy="82" r="7" fill="#006241"/><text x="260" y="88" font-size="15" font-weight="700" fill="#1E3932">A4</text>
+    </svg>
+    <figcaption>세로축 도전(난이도) 고–저, 가로축 기술능력 저–고. 불안과 권태 사이, A1에서 A4로 이어지는 Flow채널 — Flow경험의 역동성</figcaption>
+  </figure>
+  <div class="choice" data-answer="1">
+    <p class="q"><span class="tag">생각해보기</span>도전이 높고 기술능력이 낮을 때 나타나는 상태는?</p>
+    <button type="button" class="opt">권태</button>
+    <button type="button" class="opt">불안</button>
+    <button type="button" class="opt">Flow채널</button>
+    <div class="explain"><p class="verdict"></p><p>도표에서 도전(난이도)이 높고 기술능력이 낮은 쪽은 불안, 도전이 낮고 기술능력이 높은 쪽은 권태입니다. 그 사이 대각선이 Flow채널입니다.</p></div>
+  </div>
+</section>
+
+<!-- 19 -->
+<section class="slide">
+  <p class="kicker">각성과 경기력</p>
+  <h2>competitive anxiety</h2>
+  <p>적절한 자극이 주의집중(attention)을 돕는 것이다. 이것은 정신적으로 깨어있는 상태, 즉 각성(arousal)을 유지하고자 하기 때문이다</p>
+  <div class="steps"><span>역 U가설(적정수준이론)</span><span>Yerkes-dodson 법칙</span></div>
+  <figure>
+    <svg viewBox="0 0 340 230" role="img" aria-label="역 U가설 곡선">
+      <line x1="44" y1="192" x2="44" y2="24" stroke="#1E3932" stroke-width="2.5"/>
+      <line x1="44" y1="192" x2="324" y2="192" stroke="#1E3932" stroke-width="2.5"/>
+      <path d="M56 184 Q120 40 184 40 Q252 40 312 184" fill="none" stroke="#00754A" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="184" cy="40" r="7" fill="#006241"/>
+      <text x="150" y="26" font-size="16" font-weight="700" fill="#006241">적정수준</text>
+      <text x="52" y="216" font-size="15" fill="rgba(0,0,0,0.58)">각성수준 저</text>
+      <text x="268" y="216" font-size="15" fill="rgba(0,0,0,0.58)">고</text>
+      <text x="8" y="40" font-size="15" font-weight="700" fill="#1E3932">경기력</text>
+    </svg>
+  </figure>
+  <button type="button" class="reveal-btn" aria-expanded="false">경기력은 각성수준에 따라 어떻게 변할까?<span class="hint">눌러서 펼치기</span></button>
+  <div class="reveal-panel"><p>경기력은 일정한 각성수준까지는 향상되며 적정수준일 때는 정점을 유지하다가 각성수준이 적정수준을 초과하면 저하된다.</p></div>
+</section>
+
+<!-- 20 -->
+<section class="slide">
+  <p class="kicker">각성과 경기력</p>
+  <h2>이론모형</h2>
+  <figure>
+    <svg viewBox="0 0 340 268" role="img" aria-label="각성수준과 운동수행 수준의 이론모형">
+      <line x1="52" y1="198" x2="52" y2="24" stroke="#1E3932" stroke-width="2.5"/>
+      <line x1="52" y1="198" x2="324" y2="198" stroke="#1E3932" stroke-width="2.5"/>
+      <path d="M64 190 Q128 44 192 44 Q258 44 314 190" fill="none" stroke="#00754A" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="192" cy="44" r="7" fill="#006241"/>
+      <text x="14" y="52" font-size="15" font-weight="700" fill="#1E3932">고</text>
+      <text x="14" y="124" font-size="15" font-weight="700" fill="#1E3932">중</text>
+      <text x="14" y="196" font-size="15" font-weight="700" fill="#1E3932">저</text>
+      <text x="60" y="222" font-size="15" fill="rgba(0,0,0,0.58)">저</text>
+      <text x="182" y="222" font-size="15" fill="rgba(0,0,0,0.58)">중</text>
+      <text x="302" y="222" font-size="15" fill="rgba(0,0,0,0.58)">고</text>
+      <text x="52" y="18" font-size="15" font-weight="700" fill="#006241">운동수행 수준</text>
+      <text x="188" y="250" font-size="15" font-weight="700" fill="#006241" text-anchor="middle">각성수준</text>
+    </svg>
+    <figcaption>세로축 운동수행 수준 고·중·저, 가로축 각성수준 저·중·고</figcaption>
+  </figure>
+  <p>운동수행의 효율성은 각성수준이 적정할 수준일 때 가장 높다.</p>
+  <p>각성수준이 증가함에 따라 효율성은 증가하다가 적정수준에 이르면 수행수준이 최고에 이르며 더욱 증가하면 수행수준이 떨어진다.</p>
+  <button type="button" class="reveal-btn" aria-expanded="false">각성(Arousal)이란?<span class="hint">눌러서 펼치기</span></button>
+  <div class="reveal-panel"><p class="quote">각성(Arousal) : 중추신경계의 흥분수준</p></div>
+</section>
+
+<!-- 21 -->
+<section class="slide quiz">
+  <div class="quiz-head">
+    <span class="gold-pill">확인 문제</span>
+    <h2>확인 문제 3개</h2>
+    <p>보기를 고르면 바로 해설이 나옵니다.</p>
+  </div>
+
+  <div class="choice" data-answer="1" data-quiz="1">
+    <p class="q"><span class="tag">문제 1</span>고령화율이 14%이상일 때를 무엇이라고 하나요?</p>
+    <button type="button" class="opt">고령화사회 (aging society)</button>
+    <button type="button" class="opt">고령사회 (aged society)</button>
+    <button type="button" class="opt">자유시간사회</button>
+    <div class="explain"><p class="verdict"></p><p>해설: 고령화율이 7%이상이면 고령화사회(aging society), 14%이상이면 고령사회(aged society)입니다.</p></div>
+  </div>
+
+  <div class="choice" data-answer="0" data-quiz="1">
+    <p class="q"><span class="tag">문제 2</span>스포츠의 정의에서, 경쟁에서 승리하는 데 더 중요한 역할을 담당하는 것은?</p>
+    <button type="button" class="opt">신체적 조건</button>
+    <button type="button" class="opt">지적 능력</button>
+    <button type="button" class="opt">포상</button>
+    <div class="explain"><p class="verdict"></p><p>해설: 스포츠는 규칙에 의해 통제되며 동시에 경쟁적인 활동으로서, 이 경쟁에서 승리하는 데 신체적 조건이 지적 능력보다 중요한 역할을 담당하는 놀이입니다.</p></div>
+  </div>
+
+  <div class="choice" data-answer="2" data-quiz="1">
+    <p class="q"><span class="tag">문제 3</span>역 U가설에서 각성수준이 적정수준을 초과하면 경기력은 어떻게 되나요?</p>
+    <button type="button" class="opt">계속 향상된다</button>
+    <button type="button" class="opt">정점을 유지한다</button>
+    <button type="button" class="opt">저하된다</button>
+    <div class="explain"><p class="verdict"></p><p>해설: 경기력은 일정한 각성수준까지는 향상되며 적정수준일 때는 정점을 유지하다가 각성수준이 적정수준을 초과하면 저하됩니다.</p></div>
+  </div>
+
+  <div class="score" id="scoreBox" aria-live="polite">
+    <div class="v" id="scoreVal"></div>
+    <p>확인 문제 3개 중 맞힌 개수입니다. 답을 바꾸면 점수도 함께 바뀝니다. ‘이전’ 버튼으로 돌아가 다시 볼 수 있습니다.</p>
+  </div>
+</section>
+
+</main>
+
+<nav class="nav" aria-label="화면 이동">
+  <div class="nav-inner">
+    <button id="prevBtn" type="button" disabled>← 이전</button>
+    <button id="nextBtn" type="button">다음 →</button>
+  </div>
+</nav>
+
+<script>
+(function(){
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var total = slides.length;
+  var idx = 0;
+  var prevBtn = document.getElementById('prevBtn');
+  var nextBtn = document.getElementById('nextBtn');
+  var curNum = document.getElementById('curNum');
+  var bar = document.getElementById('progressBar');
+  var track = document.getElementById('progressTrack');
+  slides.forEach(function(s){
+    var head = s.querySelector('h1, h2');
+    if (head) head.setAttribute('tabindex', '-1');
+  });
+
+  function show(i, moveFocus){
+    idx = Math.max(0, Math.min(total - 1, i));
+    slides.forEach(function(s, n){ s.classList.toggle('on', n === idx); });
+    curNum.textContent = String(idx + 1);
+    bar.style.width = ((idx + 1) / total * 100) + '%';
+    track.setAttribute('aria-valuenow', String(idx + 1));
+    prevBtn.disabled = idx === 0;
+    nextBtn.disabled = idx === total - 1;
+    nextBtn.textContent = idx === total - 2 ? '확인 문제로 →' : '다음 →';
+    window.scrollTo(0, 0);
+    if (moveFocus){
+      var head = slides[idx].querySelector('h1, h2');
+      if (head) head.focus({preventScroll:true});
+    }
+  }
+  prevBtn.addEventListener('click', function(){ show(idx - 1, true); });
+  nextBtn.addEventListener('click', function(){ show(idx + 1, true); });
+  document.addEventListener('keydown', function(e){
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === 'ArrowRight') show(idx + 1, true);
+    if (e.key === 'ArrowLeft') show(idx - 1, true);
+  });
+  var tx = null, ty = null, swipeNavAt = 0;
+  document.addEventListener('touchstart', function(e){
+    if (e.touches.length !== 1){ tx = ty = null; return; }
+    tx = e.changedTouches[0].clientX;
+    ty = e.changedTouches[0].clientY;
+  }, {passive:true});
+  document.addEventListener('touchend', function(e){
+    if (tx === null) return;
+    var dx = e.changedTouches[0].clientX - tx;
+    var dy = e.changedTouches[0].clientY - ty;
+    tx = ty = null;
+    /* 세로 스크롤 중에는 넘기지 않음: 가로 이동이 세로 이동보다 확실히 클 때만 */
+    if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.5){
+      swipeNavAt = Date.now();
+      show(idx + (dx < 0 ? 1 : -1));
+    }
+  }, {passive:true});
+  document.addEventListener('click', function(e){
+    if (swipeNavAt && Date.now() - swipeNavAt < 350){
+      e.preventDefault();
+      e.stopPropagation();
+      swipeNavAt = 0;
+    }
+  }, true);
+
+  /* 눌러서 답 펼치기 */
+  document.querySelectorAll('.reveal-btn').forEach(function(btn, n){
+    var panel = btn.nextElementSibling;
+    if (panel){
+      if (!panel.id) panel.id = 'reveal-panel-' + (n + 1);
+      btn.setAttribute('aria-controls', panel.id);
+    }
+    btn.addEventListener('click', function(){
+      var panel = btn.nextElementSibling;
+      var open = panel.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      var hint = btn.querySelector('.hint');
+      if (hint) hint.textContent = open ? '접기' : '눌러서 펼치기';
+    });
+  });
+
+  /* 보기를 고르면 바로 해설. 확인 문제 점수는 현재 선택 기준으로 매번 다시 계산 */
+  var quizState = [];
+  function updateScore(){
+    if (quizState.length < 3 || quizState.indexOf(null) !== -1) return;
+    var correct = quizState.filter(function(v){ return v; }).length;
+    document.getElementById('scoreVal').textContent = correct + ' / 3';
+    document.getElementById('scoreBox').classList.add('open');
+  }
+  document.querySelectorAll('.choice').forEach(function(box){
+    var answer = parseInt(box.getAttribute('data-answer'), 10);
+    var opts = Array.prototype.slice.call(box.querySelectorAll('.opt'));
+    var explain = box.querySelector('.explain');
+    var verdict = explain.querySelector('.verdict');
+    explain.setAttribute('aria-live', 'polite');
+    var quizIndex = -1;
+    if (box.hasAttribute('data-quiz')){
+      quizIndex = quizState.length;
+      quizState.push(null);
+    }
+    opts.forEach(function(opt, n){
+      opt.setAttribute('aria-pressed', 'false');
+      opt.addEventListener('click', function(){
+        opts.forEach(function(o){
+          o.classList.remove('correct','wrong');
+          o.setAttribute('aria-pressed', 'false');
+        });
+        opt.setAttribute('aria-pressed', 'true');
+        opts[answer].classList.add('correct');
+        if (n === answer){
+          verdict.textContent = '정답입니다.';
+          verdict.classList.remove('no');
+        } else {
+          opt.classList.add('wrong');
+          verdict.textContent = '아쉽습니다. 정답을 확인해 보세요.';
+          verdict.classList.add('no');
+        }
+        explain.classList.add('open');
+        if (quizIndex !== -1){
+          quizState[quizIndex] = (n === answer);
+          updateScore();
+        }
+      });
+    });
+  });
+
+  show(0);
+})();
+</script>
+</body>
+</html>
